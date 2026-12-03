@@ -12,16 +12,16 @@ if (line.split(/\s+/).filter(Boolean).length > 20) {
   throw new Error("horoscope line must be at most 20 words");
 }
 writeFileSync(outDir + "/entry.txt", line + "\n", "utf8");
-
-// Read-back verification: confirm what landed on disk matches the line.
+// Read the file back and verify the gate on the bytes actually written,
+// not just on the string in memory.
 const written = readFileSync(outDir + "/entry.txt", "utf8");
 if (written !== line + "\n") {
-  throw new Error("entry.txt read-back mismatch");
+  throw new Error("written entry.txt does not match the horoscope line");
 }
-const readBack = written.trimEnd();
-if (readBack.length < 1 || readBack.length > 140) {
-  throw new Error("horoscope line must be 1-140 characters");
+const trimmed = written.trimEnd();
+if (trimmed.length < 1 || trimmed.length > 140) {
+  throw new Error("written entry.txt must be 1-140 characters");
 }
-if (readBack.split(/\s+/).filter(Boolean).length > 20) {
-  throw new Error("horoscope line must be at most 20 words");
+if (trimmed.split(/\s+/).filter(Boolean).length > 20) {
+  throw new Error("written entry.txt must be at most 20 words");
 }
